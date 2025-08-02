@@ -1,0 +1,111 @@
+<!-- <div class="content-heading">
+  <div>Booking Report
+  </div>
+</div> -->
+<h4 style="font-weight: bold;color :rgb(87, 87, 87);
+ padding: 7px 10px;">Bill Report</h4>
+<div class="card card-default">
+  <div class="card-header" style="font-size: 150%; color:#216579;"><b>SEARCH / FILTER</b></div>
+  <div class="card-body">
+    <div class="form-row">
+      <!-- <div class="col-lg-3 mb-3">
+                                  <label>Branch Name</label>
+                                       <select class="custom-select custom-select-sm" [(ngModel)]="datas.origin_id" (change)="getcus(datas.origin_id)" [disabled]="comboBox !=='1'">
+                          <option  disabled selected hidden="">Select</option>
+                          <option *ngFor= "let list of data"  value="{{list.origin_id}}" >{{list.origin_name}}</option>
+                      </select>
+                              </div>   -->
+                              <div class="col-lg-4 mb-3">
+                                <label>Organization</label>
+                                <select class="custom-select custom-select-sm" name="Organization" [(ngModel)]="organization"
+                                (change)="getcustomer(organization)">
+                                  <option value="" disabled selected hidden=""></option>
+                                  <option *ngFor="let orgList of orgList" value="{{orgList.organization_id}}">
+                                    {{orgList.organization_name}}
+                                  </option>
+                                </select>
+                            </div>
+      <div class="col-lg-4 mb-3">
+        <label>Customer</label>
+        <select class="custom-select custom-select-sm" [(ngModel)]="datas.origin_client_id"
+          [disabled]="comboBox !=='2'">
+          <option selected hidden=""></option>
+          <option value="-1">All</option>
+          <option *ngFor="let customerlist of customerlist" value="{{customerlist.origin_client_id}}">
+            {{customerlist.client_name}}</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-2">
+        <label for="validationServer01">Payment Mode</label>
+        <select class="custom-select custom-select-sm" [(ngModel)]="payment" name="sel">
+          <option value="" disabled selected hidden=""></option>
+          <option value="{{paymentlist.payment_mode}}" *ngFor="let paymentlist of paymentlist">
+            {{paymentlist.payment_mode}}</option>
+        </select>
+      </div>
+      <div class="col-lg-4 mb-3">
+        <label>Bill From</label>
+        <input value="" class="form-control" type="date" [(ngModel)]="datas.from_date" />
+      </div>
+      <div class="col-lg-4 mb-3">
+        <label>Bill To</label>
+        <input value="" class="form-control" type="date" [(ngModel)]="datas.to_date" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-8">
+        <button class="btn btn-success mr-2" type="submit" (click)="searchh()">Search</button>
+        <button class="btn btn-danger mr-2" type="submit" (click)="resett()">Reset</button>
+        <button class="btn btn-info" type="submit" (click)="export()">Export</button>
+      </div>
+      <div class="col-md-2">
+        <label style="color: #27ae60;font-size: 18px;float: right;"><b>Net Amt : Rs.</b></label>
+      </div>
+      <!--  <div class="col-md-2" >
+                          <p style="color: #27ae60;font-size: 18px;"><b>{{tot_net_amount}}</b></p>
+                      </div> -->
+    </div>
+  </div>
+</div>
+
+
+<div class="card card-default">
+  <div class="card-header" style="font-size: 150%; color:#216579;"><b>VIEW / LIST</b></div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover">
+        <thead style="background-color: #216579;top: 0;position: sticky;">
+          <tr>
+            <th>Sl NO</th>
+            <th>INVOICE NO</th>
+            <th>DATE</th>
+            <th>Client Name</th>
+            <th>GST NO</th>
+            <th>Basic</th>
+            <th>CGST</th>
+            <th>SGST</th>
+            <th>IGST</th>
+            <th>Gross</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let list2 of stock_list;let i=index">
+            <td style="height: 10px">{{i+1}}</td>
+            <td style="height: 10px">{{list2.invoice_no}}</td>
+            <td style="height: 10px">{{list2.DATE}}</td>
+            <td style="height: 10px">{{list2.client_name}}</td>
+            <td style="height: 10px">{{list2.GST_No}}</td>
+            <td style="height: 10px">{{list2.Basic}}</td>
+            <td style="height: 10px">{{list2.SGST}}</td>
+            <td style="height: 10px">{{list2.CGST}}</td>
+            <td style="height: 10px">{{list2.IGST}}</td>
+            <td style="height: 10px">{{list2.net_amount}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+ 

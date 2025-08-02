@@ -1,0 +1,138 @@
+<!-- <div class="row content-heading">
+
+  <div class="col-xl-4">
+    <div>Facility Master
+    </div>
+  </div>
+  <div class="col-xl-4">
+  </div>
+  <div class="col-xl-4">
+  </div>
+</div> -->
+<h4 style="font-weight: bold;color :rgb(87, 87, 87);
+ padding: 7px 10px;">Facility Master</h4>
+<!-- <div class="row content-heading"  *ngIf="selectedOption === 'another'">
+
+  <div class="col-xl-4">
+    <div>Facility Master
+    </div>
+  </div>
+  <div class="col-xl-4">
+  </div>
+  <div class="col-xl-4">
+  </div>
+</div> -->
+<form [formGroup]="tariffForm" class="map">
+<div class="form-row">
+  <div class="col-md-4">
+      <div class="card card-default">
+        <div class="card-body">
+          
+      
+      <div class="form-row align-items-center mt-3" >
+        <div class="col-sm-4">
+          <label for="Facility" class="required">Facility</label>
+        </div>
+        <div class="col-sm-8">
+          <input
+            id="Facility"
+            class="form-control"
+            formControlName="facility"
+            type="text"
+          />
+        </div>
+      </div>
+         
+      <div class="form-row align-items-center mt-3" >
+        <div class="col-sm-4">
+          <label for="Facility" class="required">FSC</label>
+        </div>
+        <div class="col-sm-8">
+          <input
+            id="FSC"
+            class="form-control"
+            formControlName="FSC"
+            type="text"
+          />
+        </div>
+      </div>
+      <div class="form-row align-items-center mt-3" >
+        <div class="col-sm-4">
+          <label for="margin" class="required">Margin</label>
+        </div>
+        <div class="col-sm-8">
+          <input
+            id="margin"
+            class="form-control"
+            formControlName="margin"
+            type="text"
+          />
+        </div>
+      </div>
+         
+
+
+
+<div class="form-row d-flex justify-content-center mt-3">
+  <div class="col-lg-12 text-center">
+    <!-- <button class="btn btn-info" type="button" (click)="insertmap()" *ngIf="selectedOption === 'zone'">Save</button>&nbsp; -->
+    <!-- <button class="btn btn-info" type="button" (click)="insertfacility()" >Save</button>&nbsp; -->
+    <button class="btn btn-info" type="button" (click)="insertfacility()" [disabled]="isLoading">
+      <span *ngIf="isLoading">
+        <i class="fa fa-spinner fa-spin"></i> Saving...
+      </span>
+      <span *ngIf="!isLoading">
+        Save
+      </span>
+    </button>&nbsp;
+    
+    <button class="btn btn-info" type="button" (click)="update_m_ds_facility()" [disabled]="isLoadingg">
+
+      <span *ngIf="isLoadingg">
+        <i class="fa fa-spinner fa-spin"></i> Update...
+      </span>
+      <span *ngIf="!isLoadingg">
+        Update
+      </span></button>&nbsp;
+    
+    <button class="btn btn-info" type="button" (click)="reset()">Reset</button>&nbsp;
+   
+  
+  </div>
+</div>
+          </div>
+      </div>
+  </div>
+  <div class="col-md-8">
+      <div class="card card-default">
+          <div class="card-body">
+            
+              <div class="table-responsive"
+                  style="height: 535px; overflow-y: scroll;">
+                 
+                  <table class="table table-striped table-bordered ">
+                    <thead style="background-color: #216579;top: 0;position: sticky;">
+                        <tr>
+                            <th>S.NO</th>
+                            
+                            <th>Facility</th>
+                            <th>FSC</th>
+                            <th>Margin</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let view of Facility; let i = index" (click)="populateForm(view)">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ view.facility}}</td>
+                          <td>{{ view.fsc}}</td>
+                          <td>{{ view.margin}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+</form>

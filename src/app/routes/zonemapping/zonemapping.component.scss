@@ -1,0 +1,91 @@
+label{
+    color: black;
+    font-weight: bold;
+}
+.fff{
+    font-size: 12px;
+}
+.table-responsive thead th{
+	color: white;
+}
+input{
+    border:1px solid gray;
+}
+input,select{
+    height: 29px;
+    text-align: center;
+    font-weight: bold;
+    color: rgb(116, 0, 0);
+}
+
+thead{
+    background-color: #216579;
+    position: sticky;
+    top: 0;   
+}
+th{
+    color:white;
+    text-align: center;
+}
+td{
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  } 
+  ::-webkit-scrollbar-thumb {
+    background: lightgray; 
+    border-radius: 2.6px;
+  }
+  #overflow {
+    overflow-y: auto;   
+    height: 600px;
+    overflow-x: auto;
+    border: 1px solid #ccc;
+  }
+  .required:after {
+    content:" *";
+    color: red;
+  }
+  .bnt-hide
+{
+	color: black;
+	background-color: lightgray;
+	cursor: no-drop;
+	border: none;
+}
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #007bff;
+    border-radius: 40%;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+  }
+
+  input[type="radio"]:checked::after {
+    content: "✔";
+    font-size: 14px;
+    color: white;
+    text-align: center;
+    line-height: 18px;
+    width: 16px;
+    height: 16px;
+    background-color: #007bff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+ 

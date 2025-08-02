@@ -1,0 +1,566 @@
+
+<!-- <div class="row content-heading">
+
+    <div class="col-xl-4">
+      <div>Rate Tariff
+      </div>
+    </div>
+    <div class="col-xl-4">
+    </div>
+    <div class="col-xl-4">
+    </div>
+  </div> -->
+  <h4 style="font-weight: bold;color :rgb(87, 87, 87);
+ padding: 7px 10px;">Zone Tariff</h4>
+  <div class="form-row">
+
+        <div class="col-md-12">
+            <div class="card card-default">
+                <div class="card-body">
+                    
+                    <h4 style="color:#216579;">SELECT / FILTER</h4>
+                    <div class="form-row">
+                        <div class="col-6 form-group">
+                            <label class="col-sm-4">Branch Name</label>
+                            <select class="custom-select custom-select-sm col-sm-8"
+                                [(ngModel)]="origin_id_by_customer"
+                                (change)="customerList(origin_id_by_customer)">
+                                <option value disabled selected hidden>Select-Type</option>
+                                <option *ngFor="let listb of branchlist"
+                                    value="{{listb.origin_id}}">
+                                    {{listb.origin_name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label class="col-sm-4">Customer Name</label>
+                            <select class="custom-select custom-select-sm col-sm-8"
+                                [(ngModel)]="customer_id"
+                                (change)="tariffList(customer_id)">
+                                <option value selected hidden>Select-Customer Name</option>
+                                <option value="-1">ALL</option>
+                                <option *ngFor="let list of customerlist"
+                                    value="{{list.origin_client_id}}">
+                                    {{list.client_name}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="form-row">
+        <div class="col-md-4">
+            <div class="card card-default">
+                <div class="card-body">
+                    <h4 style="color:#216579;">ADD/ UPDATE</h4>
+                    <div class="row">
+                        <div class="col-6 form-group">
+                            <label>Branch Name</label>
+                            <select class="custom-select custom-select-sm "
+                                [(ngModel)]="rateList.origin">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let listb of branchlist"
+                                    value="{{listb.origin_id}}">
+                                    {{listb.origin_name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Facility Name</label>
+                            <select class="custom-select custom-select-sm" 
+                                [(ngModel)]="rateList.facility"
+                                (ngModelChange)="GetZonee()">
+                                <option >Select-Type</option>
+                                <option *ngFor="let listb of Facility"
+                                [value]="listb.facility">
+                                    {{listb.facility}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Zone Name</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.zone">
+                                <option >Select-Type</option>
+                                <option *ngFor="let listb of Zone"
+                                    value="{{listb.Zone_name}}">
+                                    {{listb.Zone_name}}
+                                </option>
+                            </select>
+                        </div>
+                        <!-- <div class="col-6 form-group">
+                            <label>State</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.state">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let view of stateList"
+                                    value="{{view.delivery_state_id}}">
+                                    {{view.delivery_state_name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Destination</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.wh_storage_location_name">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let view of destinationList"
+                                    value="{{view.wh_storage_location_id}}">
+                                    {{view.wh_storage_location_name}}
+                                </option>
+                            </select>
+                        </div> -->
+                        <div class="col-6 form-group">
+                            <label>Payment Mode</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.payment_mode">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let view of paymentList">
+                                    {{view.payment_mode}}
+                                </option>
+                            </select>
+                        </div>
+                        <!-- </div>
+                        <div class="row"> -->
+                        <div class="col-6 form-group">
+                            <label>Service Type</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.transit_type_name">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let view of serviceList"
+                                    value="{{view.transit_type_id}}">
+                                    {{view.transit_type_name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Shipment Type</label>
+                            <select class="custom-select custom-select-sm"
+                                [(ngModel)]="rateList.shipment_type">
+                                <option value disabled selected hidden></option>
+                                <option *ngFor="let view of shipmentList"
+                                    value="{{view.document_type}}">
+                                    {{view.document_type}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- <div class="row" *ngIf="rateList.transit_type_name == '1'">
+                            <div class="col-6 form-group">
+                                <label>Origin Port</label>
+                                <select class="custom-select custom-select-sm" [(ngModel)]="rateList.origin_port" (change)="flightnochange(rateList.airlinesName,rateList.origin_port,rateList.dest_port)">
+                                <option value="" disabled selected hidden=""></option>
+                                <option *ngFor="let PortDestination of PortDestination"
+                                value="{{PortDestination.custom_point_code}}">
+                                    {{PortDestination.custom_point_name}}
+                                </option>
+                            </select>
+                            </div>
+                            <div class="col-6 form-group">
+                                <label>Destination Port</label>
+                                <select class="custom-select custom-select-sm" [(ngModel)]="rateList.dest_port" (change)="flightnochange(rateList.airlinesName,rateList.origin_port,rateList.dest_port)">
+                                <option value="" disabled selected hidden=""></option>
+                                <option *ngFor="let PortDestination of PortDestination" value="{{PortDestination.custom_point_code}}">
+                                    {{PortDestination.custom_point_name}}
+                                </option>
+                            </select>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="rateList.transit_type_name == '1'">
+                            <div class="col-6 form-group">
+                                <label>Airlines Name</label>
+                                <select class="custom-select custom-select-sm" [(ngModel)]="rateList.airlinesName" (change)="flightnochange(rateList.airlinesName,rateList.origin_port,rateList.dest_port)">
+                                <option value="" disabled selected hidden=""></option>
+                                <option *ngFor="let view of airlinesList"
+                                value="{{view.shipment_company_id}}">
+                                    {{view.s_company_name}}
+                                </option>
+                            </select>
+                            </div>
+                            <div class="col-6 form-group">
+                                <label>Flight No</label>
+                                <select class="custom-select custom-select-sm" [(ngModel)]="rateList.flightNo">
+                                <option value="" disabled selected hidden=""></option>
+                                <option *ngFor="let view of flightList" value="{{view.fleight_id}}">
+                                    {{view.fleight_no}}
+                                </option>
+                            </select>
+                            </div>
+                        </div> -->
+                        <div class="row">
+                            <div class="col-6 form-group">
+                                <label for="">Effective Date </label>
+                                <input type="date"  [(ngModel)]="rateList.effective_date" class="form-control">
+                            </div>
+                     
+                        <div class="col-6 form-group">
+                            <label>Round To</label>
+                            <input class="form-control" type="text"
+                                placeholder="Round To"
+                                [(ngModel)]="rateList.minimum_wgt" />
+                        </div>
+                        <div class="col-6 form-group">
+                            <label style="margin-left: -3px">Min Weight</label>
+                            <input class="form-control" type="text"
+                                placeholder="Min Weight"
+                                [(ngModel)]="rateList.min_rate_per_shipment" />
+                        </div>
+                   
+                        <!-- <div class="col-6 form-group">
+                                <label style="margin-left: -5px">Transit Day to Delivery</label>
+                                <input class="form-control" type="text" placeholder="Transit Days to Delivery" [(ngModel)]="rateList.transit_days_to_delivery"/>
+                            </div> -->
+                        <!-- <div class="col-6 form-group">
+                                <label>Fuel sur Charge ( % )</label>
+                                <input class="form-control" type="text" placeholder="Fuel sur Charge " [(ngModel)]="rateList.fuel_sur_charge"/>
+                            </div> -->
+                        <!-- <div class="col-6 form-group">
+                            <label>FSC Charge</label>
+                            <input class="form-control" type="text"
+                                placeholder="FSC Charge"
+                                [(ngModel)]="rateList.fuel_sur_charge" />
+                        </div> -->  
+                        <div class="col-6 form-group">
+                            <label>AWB Charge</label>
+                            <input class="form-control" type="text"
+                                placeholder="AWB Charge"
+                                [(ngModel)]="rateList.awb_charge" />
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Other Charge</label>
+                            <input class="form-control" type="text"
+                                placeholder="other Charge"
+                                [(ngModel)]="rateList.other_charge" />
+                        </div>
+                        <div class="col-6 form-group">
+                            <label>Other Charge 1</label>
+                            <input class="form-control" type="text"
+                                placeholder="other Charge"
+                                [(ngModel)]="rateList.other1_charge" />
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left: 2%">
+                        <button class="btn btn-primary" type="submit"
+                            (click)="insert()">Add</button>&nbsp;
+                        <button class="btn btn-primary" type="submit"
+                            (click)="update()" [disabled]="btn !=='1'">Update</button>&nbsp;
+                        <button class="btn btn-primary" type="submit"
+                            (click)="reset()">Reset</button>&nbsp;
+                        <button class="btn btn-primary" style="margin-top: 2px;"
+                            type="submit" (click)=print()>Print</button>&nbsp;
+                        <button class="btn btn-primary" style="margin-top: 2px;"
+                            type="submit" (click)="BulkUploadPopup()">Bulk Upload</button>&nbsp;
+                    </div>
+                    <div class="row">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Weight</th>
+                                    <th>Amount</th>
+                                    <th>RateType</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> <input class="form-control" type="text"
+                                            [(ngModel)]="slapList.slap_weight"
+                                            #inputBox /></td>
+                                    <td> <input class="form-control" type="text"
+                                            [(ngModel)]="slapList.slap_amount" /></td>
+                                    <td colspan="2">
+                                        <select
+                                            class="custom-select custom-select-sm"
+                                            [(ngModel)]="slapList.slap_rate_type_UOM">
+                                            <option value disabled selected hidden></option>
+                                            <option
+                                                *ngFor="let view of rateTypeList"
+                                                value="{{view.unit_of_measurement}}">
+                                                {{view.unit_of_measurement}}
+                                            </option>
+                                        </select>
+                                    </td>
+                                    <!-- <td></td> -->
+                                </tr>
+                                <tr>
+
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            type="submit" (click)="insert_slap()"
+                                            [disabled]="btn_slp_add !=='2'">Add</button>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-primary"
+                                            type="submit" (click)="update_slap()"
+                                            [disabled]="btn_slp !=='1'">Update</button>
+                                    </td>
+                                    <td><button
+                                            style="color: #fff;border:none;background-color: #fff">non</button></td>
+                                    <td><button
+                                            style="color: #fff;border:none;background-color: #fff">non</button></td>
+                                </tr>
+                                <tr *ngFor="let view of slapListget">
+                                    <td>{{view.slap_weight}}</td>
+                                    <td>{{view.slap_amount}}</td>
+                                    <td>{{view.slap_rate_type_UOM}}</td>
+                                    <td>
+                                        <i class="fas fa-pen" aria-hidden="true"
+                                            (click)="edit_slap(view.customer_slap_rate_id)"
+                                            title="edit"></i>&nbsp;&nbsp;
+                                        <i class="fas fa-trash" aria-hidden="true"
+                                            (click)="delete_slap(view.customer_slap_rate_id)"
+                                            title="delete" style="color: red;"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card card-default">
+                <div class="card-body">
+                    <h4 style="color:#216579;">VIEW / LIST
+                        <button class="btn btn-danger" style="float: right;"
+                            (click)="export()">Export</button>
+                    </h4>
+                    <div class="table-responsive"
+                        style="height: 535px; overflow-y: scroll;">
+                        <table class="table table-striped table-bordered mt-3">
+                            <thead style="background-color: #216579;top: 0;position: sticky;">
+                                <tr>
+                                    <th>FACILITY</th>
+                                    <th>ZONE</th>
+                                    <th>MIN WGT</th>
+                                    <th>DOC TYPE</th>
+                                    <th>SERVICE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let view of tarifflist" class="method">
+                                    <td>{{view.facility}}</td>
+                                    <td>{{view.zone}}</td>
+                                    <td>{{view.min_rate_per_shipment}}</td>
+                                    <td>{{view.shipment_type}}</td>
+                                    <td>{{view.transit_type_name}}</td>
+                                    <td><button class="btn btn-primary"
+                                            type="submit"
+                                            (click)="edit(view.customer_rate_id)"
+                                            (click)="slap_edit_master(view.customer_rate_id)">Edit</button>&nbsp;
+                                        <button class="btn btn-primary"
+                                            type="submit"
+                                            (click)="deleteTariff(view.customer_rate_id)">Delete</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <button class="btn btn-primary" style="width: 90%;margin-left: 50px;" type="button"><input type="file"
+        [(ngModel)]="filereset" [ngModelOptions]="{standalone:true}" name="profile"
+        (change)="incomingfile($event)" accept=".xlsx, .xls, .csv"></button> -->
+    <div class="modal fade" bsModal #singleinv1="bs-modal" tabindex="-1"
+        role="dialog" aria-labelledby="myBigModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <form>
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header"
+                            style=" background: linear-gradient(to bottom, #66ccff 1%, #0099cc 100%);color: white;">
+                            <div class="form-row">
+                                <div class="col-sm-12">
+                                    <!-- <h3 style="margin-left: 150px;">SLAP BULK UPLOAD</h3> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-default">
+                            <div class="modal-body">
+                                <h3
+                                    style="color: rgb(11, 140, 214);text-align: center; ">Bulk
+                                    Upload</h3>
+                                <div class="form-row">
+                                    <div class="col-sm-11">
+                                        <button class="btn btn-primary"
+                                            style="width: 90%;margin-left: 50px;"
+                                            type="button"><input type="file"
+                                                [(ngModel)]="filereset"
+                                                [ngModelOptions]="{standalone:true}"
+                                                name="profile"
+                                                (change)="incomingfile($event)"
+                                                accept=".xlsx, .xls, .csv"></button>
+                                    </div>
+                                    <br>
+                                    <div class="col-sm-12">
+                                        <div
+                                            class="card-body loader-demo d-flex align-items-center justify-content-center"
+                                            *ngIf="uploadSpinner">
+                                            <div class="ball-beat">
+                                                <div></div>
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="form-row">
+                                        <p style="color: black;margin-left: 60px;">Click
+                                            Download Template Button to Download the Template.Then fill and Upload</p>
+                                    </div>
+                                    <br>
+                                    <div class="form-row">
+                                        <div class="col-sm-2">
+                                        </div>
+                                        <div class="col-sm-5 mr-3">
+                                            <button class="btn btn-success btn-sm"
+                                                type="button"
+                                                (click)="download_temp()">Download
+                                                Template</button>&nbsp;
+                                        </div>
+                                        <div class="col-sm-2 mr-3">
+                                            <button class="btn btn-danger btn-sm"
+                                                type="button"
+                                                (click)="singleinv.hide()"> Close</button>&nbsp;
+                                        </div>
+                                        <div class="col-sm-1">
+                                            <button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                (click)="refreshExcel()">Refresh</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>Error List</p>
+                                <div class="table-responsive" style="height: 535px; overflow-y: scroll;">
+                                    <table
+                                        class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th><b>STATE</b></th>
+                                                <th><b>DESTINATION</b></th>
+                                                <th><b>Status</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr
+                                                *ngFor="let view of errorList;let i=index">
+                                                <td>{{view[0].v_state}}</td>
+                                                <td>{{view[0].v_destination_name}}</td>
+                                                <td>{{view[0].response}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" bsModal #singleinv="bs-modal" tabindex="-1"
+        role="dialog" aria-labelledby="myBigModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <form>
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header"
+                            style=" background: linear-gradient(to bottom, #66ccff 1%, #0099cc 100%);color: white;">
+                            <div class="form-row">
+                                <div class="col-sm-12">
+                                    <!-- <h3 style="margin-left: 150px;">SLAP BULK UPLOAD</h3> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-default">
+                            <div class="modal-body">
+                                <h3
+                                    style="color: rgb(11, 140, 214);text-align: center; ">Bulk
+                                    Upload</h3>
+                                <div class="form-row">
+                                    <div class="col-sm-11">
+                                        <button class="btn btn-primary"
+                                            style="width: 90%;margin-left: 50px;"
+                                            type="button"><input type="file"
+                                                [(ngModel)]="filereset"
+                                                [ngModelOptions]="{standalone:true}"
+                                                name="profile"
+                                                (change)="ExcelUpload($event)"
+                                                accept=".xlsx, .xls, .csv"></button>
+                                    </div>
+                                    <br>
+                                    <div class="col-sm-12">
+                                        <div
+                                            class="card-body loader-demo d-flex align-items-center justify-content-center"
+                                            *ngIf="uploadSpinner">
+                                            <div class="ball-beat">
+                                                <div></div>
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="form-row">
+                                        <p style="color: black;margin-left: 60px;">Click
+                                            Download Template Button to Download the Template.Then fill and Upload</p>
+                                    </div>
+                                    <br>
+                                    <div class="form-row">
+                                        <div class="col-sm-2">
+                                        </div>
+                                        <div class="col-sm-5 mr-3">
+                                            <button class="btn btn-success btn-sm"
+                                                type="button"
+                                                (click)="download_temp()">Download
+                                                Template</button>&nbsp;
+                                        </div>
+                                        <div class="col-sm-2 mr-3">
+                                            <button class="btn btn-danger btn-sm"
+                                                type="button"
+                                                (click)="singleinv.hide()"> Close</button>&nbsp;
+                                        </div>
+                                        <div class="col-sm-1">
+                                            <button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                (click)="refreshExcel()">Refresh</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <p>Error List</p> -->
+                                <!-- <div class="table-responsive" style="height: 535px; overflow-y: scroll;">
+                                    <table
+                                        class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th><b>STATE</b></th>
+                                                <th><b>DESTINATION</b></th>
+                                                <th><b>Status</b></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr
+                                                *ngFor="let view of errorList;let i=index">
+                                                <td>{{view[0].v_state}}</td>
+                                                <td>{{view[0].v_destination_name}}</td>
+                                                <td>{{view[0].response}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>

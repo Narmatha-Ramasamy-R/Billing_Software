@@ -1,0 +1,51 @@
+.required:after {
+    content:" *";
+    color: red;
+    }
+    .th2
+{
+	color: black;
+}
+.th2
+{
+	color: black;
+}
+.required:after {
+    content:" *";
+    color: red;
+    }
+.btn_track{
+  border: none;
+  background-color: #fff;
+}
+.btn_track:active{
+  outline: none;
+  border: none;
+  background-color: #fff;
+}
+.btn_track:focus{
+  outline: none;
+  border: none;
+  background-color: #fff;
+}
+.btnn{
+	font-size: 15px;
+	margin-top: -12px;
+	background-color: #9885ff;
+	border-radius: 3px;
+	border: 1px solid #f2f2f2;
+	margin-left: -3px;
+}
+.btnn:hover{
+	background-color: #37bee7;
+	color: #fff;
+}
+.btnn:focus{
+	border-top: 2px solid #37bee7;
+	border-right: 0.1px solid #f2f2f2;
+	border-left: 0.1px solid #f2f2f2;
+	border-bottom: 1px solid #fff;
+	background-color: #fff;
+	color: #000;
+}
+                        

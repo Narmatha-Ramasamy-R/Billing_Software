@@ -1,0 +1,127 @@
+
+.required:after {
+    content:" *";
+    color: red;
+    }
+
+.btnn{
+	font-size: 15px;
+	margin-top: -12px;
+	background-color: #D3D3D3;
+	border-radius: 3px;
+	border: 1px solid #f2f2f2;
+	margin-left: -3px;
+}
+.btnn:hover{
+	background-color: #37bee7;
+	color: #fff;
+}
+.btnn:focus{
+	border-top: 2px solid #37bee7;
+	border-right: 0.1px solid #f2f2f2;
+	border-left: 0.1px solid #f2f2f2;
+	border-bottom: 1px solid #fff;
+	background-color: #fff;
+	color: #000;
+}
+.bnt-hide
+                        {
+                            color: black;
+                            background-color: lightgrey;
+                            cursor: no-drop;
+                            border: none;
+                        }
+                        .vl {
+                            border-left: 6px solid green;
+                            height: 500px;
+                            position: absolute;
+                            left: 50%;
+                            margin-left: 300px;
+                            top: 0;
+                          }						
+
+
+
+                    
+                        
+                          
+  /* .container {
+                            width: 100%;
+                            color: white;
+                            background: grey;
+                            font-family: 'Roboto', sans-serif;
+                           
+                          }
+                          
+                           */
+                           .events li
+                            { 
+                            /* counter-increment: list; */
+                            display: flex; 
+                            color: black;
+                          }
+                          
+                          .events time
+                           { 
+                           
+                            position: relative;
+                            padding: 10px 50px 1.5em 10px; 
+                           }
+                          
+                          .events time::after
+                           { 
+                            
+                             /* content: counter(list);  */
+                              content: "\2714";
+                              position: absolute;
+                             text-align: center;
+                             z-index: 2;
+                             right: 0;
+                             top: 15%;
+                             transform: translateX(50%);
+                             border-radius: 50%;
+                             background: #00c292;
+                             color:White;
+                             border: 1px #ccc solid;
+                             width: 20%;
+                             height: 30%;
+                          }
+                          
+                          
+                          .events span
+                           {
+                            padding: 0 3.5em 1.5em 50px;
+                            position: relative;
+                           }
+                          
+                          .events span::before 
+                          {
+                             content: "";
+                             position: absolute;
+                             z-index: 1;
+                             left: 0;
+                             height: 100%;
+                             border-left: 1px #ccc solid;
+                          }
+                          
+                          .events strong {
+                             display: block;
+                             font-weight: bolder;
+                          }
+                          
+                          .events { margin: 1em; }
+                          .events, 
+                          .events *::before, 
+                          .events *::after { box-sizing: border-box; font-family: arial; }                           
+    .block {
+                            display: block;
+                            width: 100%;
+                            border: none;
+                            /* background-color: #04AA6D; */
+                            /* color: white; */
+                            padding: 14px 28px;
+                            font-size: 25px; 
+                            font-weight:100; 
+                            cursor: pointer;
+                            text-align: center;
+                          }

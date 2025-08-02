@@ -1,0 +1,373 @@
+<div class="row content-heading">
+
+  <div class="col-xl-4">
+    <div>Bill Generation
+    </div>
+  </div>
+  <div class="col-xl-4">
+  </div>
+  <div class="col-xl-4">
+  </div>
+</div>
+<div class="card card-default">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-2 mb-2">
+        <label for="validationServer02">From Date</label>
+        <input class="form-control " name="ex" type="date" value="{{from_date}}" [(ngModel)]="from_date" required="" />
+      </div>
+      <div class="col-md-2 mb-2">
+        <label for="validationServer02">To Date</label>
+        <input class="form-control " name="ex" type="date" [(ngModel)]="to_date" required="" />
+      </div>
+      <div class="col-md-2 mb-2">
+        <label for="validationServer01">From Branch Name</label>
+        <select class="form-control " [(ngModel)]="branch" name="sel" (change)="customer_list_by_org(organization,branch)">
+          <option value="" disabled selected hidden="">Select-Branch Name</option>
+          <option value="{{branchList.origin_id}}" *ngFor="let branchList of branchlist">{{branchList.origin_name}}
+          </option>
+        </select>
+        <!-- <input [typeaheadScrollable]=true [typeahead]="branchlist" class="custom-select custom-select-sm" type="text"
+        [typeaheadMinLength]="0"  
+        [typeaheadOptionField]="'origin_name'" [(ngModel)]="branch" 
+        (ngModelChange)="change_branch(branch);
+        customer_list_by_org(organization,branch);"/>  -->
+      </div>
+     
+      
+    
+      <div class="col-md-2 mb-2">
+        <label for="validationServer01">To Branch Name</label>
+        <select class="form-control " [(ngModel)]="TObranch" name="sel" (change)="customer_list_by_org(organization,branch)">
+          <option value="" disabled selected hidden="">Select-Branch Name</option>
+          <option value="{{branchList.origin_id}}" *ngFor="let branchList of branchlist">{{branchList.origin_name}}
+          </option>
+        </select>
+        <!-- <input [typeaheadScrollable]=true [typeahead]="branchlist" class="custom-select custom-select-sm" type="text"
+        [typeaheadMinLength]="0"  
+        [typeaheadOptionField]="'origin_name'" [(ngModel)]="branch" 
+        (ngModelChange)="change_branch(branch);
+        customer_list_by_org(organization,branch);"/>  -->
+      </div>
+      <div class="col-md-3 mb-3">
+        <label>Choose Type:</label>
+        <div>
+          <input type="radio" id="awb" name="selectionType" value="awb" [(ngModel)]="selectedType" (change)="toggleVisibility()" />
+          <label for="awb">AWB Type</label>
+      
+          <input type="radio" id="vendor" name="selectionType" value="vendor" [(ngModel)]="selectedType" (change)="toggleVisibility()" />
+          <label for="vendor">Vendor Name</label>
+        </div>
+      </div>
+      
+      <!-- AWB Type Dropdown (Visible when 'AWB Type' is selected) -->
+      <div class="col-md-3 mb-3" [formGroup]="form" *ngIf="selectedType === 'awb'">
+        <label for="multiSelect w-100" style="display: block;">Awb Type:</label>
+        <div class="dropdown">
+          <button class="dropdown-btn">
+            {{ form.value.selectedOptions.length ? form.value.selectedOptions.join(', ') : 'Select options' }}
+          </button>
+          <div class="dropdown-content">
+            <div *ngFor="let option of get_alpha">
+              <input
+                type="checkbox"
+                [id]="option.awb_type"
+                [value]="option.awb_type"
+                (change)="toggleSelection($event, option.awb_type)"
+                [checked]="form.value.selectedOptions.includes(option.awb_type)"
+              />
+              <label [for]="option.awb_type">{{ option.awb_type }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Vendor Name Dropdown (Visible when 'Vendor Name' is selected) -->
+      <div class="col-lg-3" *ngIf="selectedType === 'vendor'">
+        <label for="">Vendor Name</label>
+        <select name="" id="" class="custom-select" [(ngModel)]="vendor_name">
+          <option value="">-select-</option>
+          <option value="{{ daat.originName }}" *ngFor="let daat of VendorName">{{ daat.originName }}</option>
+        </select>
+      </div>
+      
+     
+      
+      <!-- <div class="col-md-2 mb-2">
+        <label for="validationServer01">Payment Mode</label>
+        <select class="form-control " [(ngModel)]="payment" name="sel">
+          <option value="" disabled selected hidden="">Select-Payment Mode</option>
+          <option value="{{paymentlist.payment_mode}}" *ngFor="let paymentlist of paymentlist">
+            {{paymentlist.payment_mode}}</option>
+        </select>
+      </div> -->
+      <div class="col-md-2 mb-2">
+        <label>Invoice Date</label>
+        <input class="form-control" type="date" [(ngModel)]="invoice_date" />
+      </div>
+   
+    
+      <div class="col-md-1 mt-4">
+        <button class="btn btn-success" (click)=submit() style="text-align: center;" type="submit">Search</button>
+      </div>
+      <div class="col-md-1 mt-4">
+        <button class="btn btn-danger" (click)=reset() style="text-align: center;" type="submit">Reset</button>
+      </div>
+      <div class="col-md-1 mt-4">
+        <button class="btn btn-danger" (click)=export() style="text-align: center;" type="submit">Export</button>
+      </div>
+      <div class="col-md-5 mt-4">
+        <h3>Next No : <span class="text-success">{{nextSl}}</span></h3>
+      </div>
+      <!-- <div class="col-md-2 mb-2">
+        <label>Invoice Date</label>
+        <input class="form-control" type="date" [(ngModel)]="invoice_date" />
+      </div> -->
+    </div>
+    <!-- <div class="row">
+      <div class="col-md-1 mb-3">
+        <button class="btn btn-success" (click)=submit() style="text-align: center;" type="submit">Search</button>
+      </div>
+      <div class="col-md-5 mb-3">
+        <button class="btn btn-danger" (click)=reset() style="text-align: center;" type="submit">Reset</button>
+      </div>
+    </div> -->
+  </div>
+</div>
+<div class="card card-default">
+  <div class="card-body">
+    <div style=" height:400px; overflow:auto;">
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover" style="overflow: scroll;">
+          <thead class="bg-primary-dark" >
+            <tr>
+              <th checkAll>
+                <label>
+                  <input type="checkbox" [(ngModel)]="isChecked" (change)="checkall(isChecked)" />
+                </label>
+              </th>
+              <th class="text-white">S.No</th>
+              <th class="text-white">Date</th>
+              <th class="text-white">AWB. NO. </th>
+              <th class="text-white">QTY. </th>
+              <th class="text-white"> Weight </th>              
+              <th class="text-white ">Destination </th>
+              <th class="text-white">Prod.</th>
+              <th class="text-white">Mode</th>
+
+              <!-- <th class="text-white" >RATE</th> -->
+              <!-- <th class="text-white" >FSC</th> -->
+              <th class="text-white d-none">Awb. Type</th>
+              <!-- <th class="text-white">SGST (9%)</th>
+              <th class="text-white">CGST (9%)</th>
+              <th class="text-white">IGST (18%)</th> -->
+              <th class="text-white">Amount</th>
+              <!-- <th class="text-white">Flight No</th>
+              <th class="text-white">Dispatch Status</th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor=" let reports of report ; let i=index" (click)="edit(i,report)">
+              <td>
+                <input type="checkbox" [(ngModel)]="report[i].isChecked" />
+              </td>
+              <td>{{i+1}}</td>
+              <td>{{reports.inv_date}}</td>
+              <td>{{reports.awb}}</td>
+              <td style="text-align: right;">{{reports.pcs}}</td>
+              <td style="text-align: right;">{{reports.vendor_wt}}</td>            
+              <td >{{reports.destination}}</td>
+              <td>{{reports.prd}}</td>
+              <td>{{reports.MODE}}</td>
+
+              <!-- <td *ngIf="_fCharge">
+                <input type="text" class="form-control" [(ngModel)]="report[i].vendor_amt" >
+              </td> -->
+              <!-- <td><input class="form-control" value="{{reports.rate}}" [(ngModel)]="report[i].rate" (keydown.enter)="enter();"></td> -->
+              <!-- <td>
+                <input type="text" class="form-control" [(ngModel)]="report[i].FSC" >
+              </td> -->
+              <!-- <td class="d-none">{{reports.awb_type}}</td> -->
+              <!-- <td>{{reports.SGST}}</td>
+              <td>{{reports.CGST}}</td>
+              <td>{{reports.IGST}}</td> -->
+              <td style="width: 250px;"> <input  style="text-align: right;" type="text" class="form-control" [(ngModel)]="report[i].Total_amt" ></td>
+              <!-- <td>{{reports.fleight_number}}</td>
+              <td *ngIf="reports.transit_type_id == 1 && reports.fleight_no != null" style="color:green">YES</td>
+              <td *ngIf="reports.transit_type_id == 1 && reports.fleight_no == null" style="color:red">No</td> -->
+            </tr>
+          </tbody>
+          <div class="card-body loader-demo loader-demo-sk d-flex align-items-center justify-content-center"
+            *ngIf="inv_load">
+            <div class="sk-three-bounce">
+              <div class="sk-child sk-bounce1"></div>
+              <div class="sk-child sk-bounce2"></div>
+              <div class="sk-child sk-bounce3"></div>
+            </div>
+          </div>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-default">
+
+  <div class="card-header">
+    DETAILS / PRINT
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-9 mb-2">
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">TOTAL FREIGHT CHARGES</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{tot_f_charge}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">FUEL SUR CHARGE</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{fuel_s_charge}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">EXTRA CHARGE</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{extra_amt}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">CGST @ 9%</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{c_g_s_t}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">SGST @ 9%</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{s_g_s_t}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">IGST @ 18%</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{i_g_s_t}}</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">TOTAL AMOUNT</label>
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationServer02">{{tot_net_amount}}</label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 mb-2">
+        <div class="row">
+          <div class="col-lg-6">
+            <label for="">Fsc Percentage</label>
+            <input type="text" [(ngModel)]="fsc_percent" class="form-control">
+          </div>
+          <div class="col-lg-6">
+            <label for="" class="form-label visibility-hidden" style="visibility: hidden;">sa</label>
+            <input type="button" class="btn btn-primary bg-primary form-control" (click)="generate_bill()" value="Generate Bill">
+            <!-- <button class="btn btn-primary" aria-hidden="true"  style="text-align: center;"
+            type="submit"></button> -->
+          </div>
+        </div>
+        <!-- <button class="btn btn-primary" aria-hidden="true" style="text-align: center;" type="submit">Print</button> -->
+
+      </div>
+      
+      <div class="col-md-1 mb-2">
+      
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" bsModal #single="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#0099cc;">
+        <h3 style="margin-left: 450px;color: white;">Extra Charges</h3>
+        <button type="button" class="close" data-dismiss="modal" (click)="single.hide()">&times;</button>
+      </div>
+      <div class="card card-default">
+        <div class="modal-body">
+          <!-- <div class="table-responsive" id="overflow" style="height: 400px; overflow: auto;">
+            <table class="table table-striped table-bordered">
+              <thead>
+                <tr>
+                  <th style="width: 15%;">Invoice Number</th>
+                  <th style="width: 10%;">Vehicle Charge</th>
+                  <th style="width: 10%;">Delivery Charge</th>
+                  <th style="width: 10%;">Pickup Charge</th>
+                  <th style="width: 10%;">ODI Charge</th>
+                  <th style="width: 10%;">Extra Charges</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let addChargeList of addChargeList; let i = index">
+                  <td>{{addChargeList.invoice_no}}</td>
+                  <td><input type="text" [(ngModel)]="addChargeList.vehicle_charges" #vecC (keydown.enter)="dlyC.focus()"></td>
+                  <td><input type="text" [(ngModel)]="addChargeList.delivery_charges" #dlyC (keydown.enter)="picC.focus()"></td>
+                  <td><input type="text" [(ngModel)]="addChargeList.pickup_charges" #picC (keydown.enter)="odiC.focus()"></td>
+                  <td><input type="text" [(ngModel)]="addChargeList.odi_charges" #odiC (keydown.enter)="extC.focus()"></td>
+                  <td><input type="text" [(ngModel)]="addChargeList.extra_charges" #extC (keydown.enter)="vecC.focus()"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div> -->
+
+          <!-- Additional Charge Section -->
+          <div *ngFor="let charge of otherCharges; let i = index" class="row mt-2">
+            <div class="col-sm-4">
+              <input type="text" class="form-control" [(ngModel)]="charge.name" placeholder="Other Charge Name">
+            </div>
+            <div class="col-sm-4">
+              <input type="text" class="form-control" [(ngModel)]="charge.amount" placeholder="Other Charge Amount">
+            </div>
+            <div class="col-sm-2">
+              <button class="btn btn-success" (click)="addCharge()" *ngIf="i === otherCharges.length - 1 && otherCharges.length < 5">+</button>
+              <button class="btn btn-danger" (click)="removeCharge(i)" *ngIf="otherCharges.length > 1">-</button>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-sm-3">
+              <input type="text" class="form-control" [(ngModel)]="InvoiceGenerateNumber" placeholder="Enter Invoice Number">
+            </div>
+            <div class="col-sm-3">
+              <button class="btn btn-info" (click)="genBill(); " type="button">Generate Bill</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
